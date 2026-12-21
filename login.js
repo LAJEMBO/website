@@ -1,8 +1,25 @@
 (() => {
   const auth=window.LajemboAuth,E=id=>document.getElementById(id);
-  const message=text=>{E('loginStatus').textContent=text},show=id=>['passwordLogin','recoveryPhone','recoveryCode','signedIn'].forEach(name=>{E(name).hidden=name!==id});
+  const panels=['passwordLogin','recoveryPhone','recoveryCode','signedIn'];
+  const status=E('loginStatus');
+  status.tabIndex=-1;
+  function message(text, focus=false){
+    const panel=panels.map(E).find(element=>!element.hidden);
+    const submit=panel?.querySelector('button[type="submit"], #continueAccount');
+    if(submit&&status.nextElementSibling!==submit)submit.before(status);
+    status.textContent=text;
+    status.hidden=!text;
+    if(text&&focus)status.focus();
+  }
+  const show=id=>{
+    panels.forEach(name=>{E(name).hidden=name!==id});
+    message(status.textContent);
+  };
+  E('passwordLogin').addEventListener('invalid',event=>{
+    message(event.target.validationMessage||'Check the highlighted field and try again.');
+  },true);
   let busy=false,phone='',resendAt=0;
-  async function run(action){if(busy)return;busy=true;document.querySelectorAll('button').forEach(button=>{button.disabled=true});message('');try{await action()}catch(error){message(error.message)}finally{busy=false;document.querySelectorAll('button').forEach(button=>{button.disabled=false});tick()}}
+  async function run(action){if(busy)return;busy=true;document.querySelectorAll('button').forEach(button=>{button.disabled=true});message('');try{await action()}catch(error){message(error?.message||'Unable to log in. Please try again.',true)}finally{busy=false;document.querySelectorAll('button').forEach(button=>{button.disabled=false});tick()}}
   const finish=async()=>{location.assign(await auth.destination())};
   E('passwordLogin').onsubmit=event=>{event.preventDefault();void run(async()=>{try{await auth.signIn(E('identifier').value,E('password').value);await finish()}finally{E('password').value=''}})};
   E('forgotPassword').onclick=()=>{E('password').value='';message('');show('recoveryPhone')};

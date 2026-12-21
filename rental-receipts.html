@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Rental receipts | LAJEMBO</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lajembo-auth.css">
+  <link rel="icon" type="image/jpeg" href="/lajembo-logo.jpg?v=20261027">
+</head>
+<body>
+<header class="site-header"><div class="page header-row"><a class="brand" href="index.html"><img src="lajembo-logo.jpg" alt="LAJEMBO — Find Home With Confidence"></a><div class="header-actions"><a href="https://legal.lajembo.com/privacy-policy/">Privacy &amp; Data</a><span>|</span><a href="https://legal.lajembo.com/terms-and-conditions/">Terms</a><button id="menuButton" class="menu-button" aria-label="Open navigation menu" aria-expanded="false">☰</button></div></div><nav class="desktop-nav page"><a href="index.html">Home</a><a href="rentals.html">Rentals</a><a href="list-property.html">Property Letting</a><a href="property-management.html">Property Management</a><a href="exclusive.html">LAJEMBO Exclusive</a><a href="how-it-works.html">How LAJEMBO Works</a><a href="safety-verification.html">Safety &amp; Verification</a><a href="help-support.html">Help &amp; Support</a><a class="find-home-nav" href="rentals.html">Find a Home</a></nav><nav id="menu" class="menu"><a href="index.html">Home</a><a href="rentals.html">Rentals</a><a href="list-property.html">Property Letting</a><a href="property-management.html">Property Management</a><a href="exclusive.html">LAJEMBO Exclusive</a><a href="how-it-works.html">How LAJEMBO Works</a><a href="safety-verification.html">Safety &amp; Verification</a><a href="help-support.html">Help &amp; Support</a><a href="rentals.html">Find a Home</a><a href="https://legal.lajembo.com/privacy-policy/">Privacy &amp; Data</a><a href="https://legal.lajembo.com/terms-and-conditions/">Terms</a></nav></header>
+<main class="info-page">
+  <div class="info-wrap">
+    <h1>Rental receipts</h1>
+    <p id="receiptStatus" role="status">Loading your receipts…</p>
+    <div id="rentalReceiptList"></div>
+  </div>
+</main>
+<footer class="site-footer"><div class="page"><div class="footer-brand-row"><img src="lajembo-logo.jpg" alt="LAJEMBO — Find Home With Confidence"><div class="footer-statement">A trusted platform<br>for renters and property providers<br>across communities and beyond.</div></div><div class="footer-rule"></div><div class="footer-links"><a href="https://legal.lajembo.com/privacy-policy/">Privacy &amp; Data</a><span>|</span><a href="https://legal.lajembo.com/terms-and-conditions/">Terms</a><span>|</span><a href="help-support.html">Help and Support</a><span class="copyright">© 2026 LAJEMBO. All rights reserved.</span></div></div></footer>
+<script src="vendor/supabase-2.116.0.js"></script>
+<script src="lajembo-auth.js?v=20261211-rental-receipts"></script>
+<script src="rental-receipts.js"></script>
+<script>
+  const menu = document.getElementById('menu');
+  const menuButton = document.getElementById('menuButton');
+  menuButton.onclick = () => menuButton.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
+</script>
+</body>
+</html>
