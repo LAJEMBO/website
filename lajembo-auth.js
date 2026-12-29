@@ -145,10 +145,27 @@
       if(token===identityGeneration&&security.data?.is_founder){for(const host of [document.querySelector('.header-actions'),document.getElementById('menu')]){if(host){const a=document.createElement('a');a.dataset.founderMfaLink='true';a.href='founder-security.html?manage=1';a.textContent='Two-factor authentication';host.append(a);}}}
       const profile = await client.rpc('get_my_customer_profile');
       if (token === identityGeneration && !profile.error) renderAccountIdentity(session, displayName(profile.data, session.user.user_metadata));
+      if (security.error || token !== identityGeneration) return;
+      let label, href;
+      if (security.data?.is_founder) {
+        label='Founder Dashboard';
+        href=security.data.challenge_required||!security.data.enabled?'founder-security.html?return=founder-clients.html':'founder-clients.html';
+      } else {
+        const onboarding=await client.rpc('get_my_onboarding_experience');
+        if(onboarding.error || token!==identityGeneration)return;
+        if(onboarding.data?.account_type==='provider'){label='Provider Dashboard';href='provider-workspace.html';}
+      }
+      if(label && token===identityGeneration){
+        for(const host of [document.querySelector('.header-actions'),document.getElementById('menu')]){
+          if(!host)continue;
+          const a=document.createElement('a');a.dataset.dashboardLink='true';a.className='lajembo-account-link';a.href=href;a.textContent=label;host.append(a);
+        }
+      }
     } catch { /* Keep the signed-in account label if the profile is unavailable. */ }
   }
   function updateAccountIdentity(session) {
     const token = ++identityGeneration;
+    document.querySelectorAll('[data-dashboard-link]').forEach(e=>e.remove());
     renderAccountIdentity(session, session ? displayName(null, session.user.user_metadata) : '');
     // Defer database calls until outside the Auth callback.
     if (session) setTimeout(() => { if (token === identityGeneration) void loadAccountIdentity(session, token); }, 0);
